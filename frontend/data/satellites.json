@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T05:57:30+00:00",
+ "generated_at": "2026-12-27T13:34:26+00:00",
  "source": "celestrak",
  "note": "Two-line element sets stay usable for roughly a week; refreshed on the same schedule as the fire data.",
  "satellites": [
@@ -10,8 +10,8 @@
    "name_ar": "نوا-20",
    "name_fr": "NOAA-20",
    "swath_km": 3060,
-   "tle1": "1 43013U 17073A   26360.84959563  .00000027  00000+0  33545-4 0  9997",
-   "tle2": "2 43013  98.7405 298.5439 0001911  79.8091 280.3301 14.19556382471803"
+   "tle1": "1 43013U 17073A   26361.13153244  .00000025  00000+0  32611-4 0  9993",
+   "tle2": "2 43013  98.7406 298.8221 0001914  79.4857 280.6535 14.19556411471844"
   },
   {
    "name": "NOAA 21 (JPSS-2)",
