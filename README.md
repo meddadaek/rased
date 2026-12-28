@@ -18,7 +18,7 @@ which coordinates in-kind aid *after* a fire — not to duplicate it.
 | Basemap | OpenStreetMap via OpenFreeMap | **Live** — no key |
 | Fire stations, hospitals, villages, reservoirs | OpenStreetMap / Overpass | **Live** — no key |
 | Road routing (station → fire) | OSRM | **Live** — no key |
-| Active fire hotspots | NASA FIRMS | **Mock** — needs a free MAP_KEY (see below) |
+| Active fire hotspots | NASA FIRMS | **Live** on the published site. A local copy needs a free MAP_KEY (see below) |
 
 Real ground truth currently loaded: **410 Protection Civile stations, 2,604 hospitals
 and clinics, 9,825 populated places, 10,593 schools, 252 reservoirs.**

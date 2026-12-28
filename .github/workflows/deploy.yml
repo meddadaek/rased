@@ -1,14 +1,19 @@
 name: Deploy to GitHub Pages
 
-# Publishes frontend/ as the live site. Runs on every push to main, which means
-# the scheduled data refresh (refresh-data.yml) republishes the site as a side
-# effect of committing new payloads — no separate trigger needed.
+# Publishes frontend/ as the live site: on every push to main that touches it,
+# and after each successful data refresh. The refresh needs its own trigger
+# because commits pushed by a workflow with GITHUB_TOKEN never start another
+# workflow through `push`.
 on:
   push:
     branches: [main]
     paths:
       - "frontend/**"
       - ".github/workflows/deploy.yml"
+  workflow_run:
+    workflows: ["Refresh fire and danger data"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,12 +29,16 @@ concurrency:
 
 jobs:
   deploy:
+    # A failed refresh commits nothing, so there is nothing new to publish.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # the commit the refresh just pushed, not the one it started from
 
       - name: Sanity-check the payloads before publishing
         run: |
